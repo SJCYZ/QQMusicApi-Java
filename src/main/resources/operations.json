@@ -1,0 +1,298 @@
+{
+  "album": {
+    "get_cover": {
+      "localHandler": "album_get_cover"
+    },
+    "get_detail": {
+      "remoteModule": "music.musichallAlbum.AlbumInfoServer",
+      "remoteMethod": "GetAlbumDetail"
+    },
+    "get_song": {
+      "remoteModule": "music.musichallAlbum.AlbumSongList",
+      "remoteMethod": "GetAlbumSongList"
+    }
+  },
+  "comment": {
+    "get_comment_count": {
+      "remoteModule": "music.globalComment.CommentCountSrv",
+      "remoteMethod": "GetCmCount"
+    },
+    "get_hot_comments": {
+      "remoteModule": "music.globalComment.CommentRead",
+      "remoteMethod": "GetHotCommentList"
+    },
+    "get_moment_comments": {
+      "remoteModule": "music.globalComment.SongTsComment",
+      "remoteMethod": "GetSongTsCmList"
+    },
+    "get_new_comments": {
+      "remoteModule": "music.globalComment.CommentRead",
+      "remoteMethod": "GetNewCommentList"
+    },
+    "get_recommend_comments": {
+      "remoteModule": "music.globalComment.CommentRead",
+      "remoteMethod": "GetRecCommentList"
+    }
+  },
+  "lyric": {
+    "get_lyric": {
+      "remoteModule": "music.musichallSong.PlayLyricInfo",
+      "remoteMethod": "GetPlayLyricInfo"
+    }
+  },
+  "mv": {
+    "get_detail": {
+      "remoteModule": "video.VideoDataServer",
+      "remoteMethod": "get_video_info_batch"
+    },
+    "get_mv_urls": {
+      "remoteModule": "music.stream.MvUrlProxy",
+      "remoteMethod": "GetMvUrls"
+    }
+  },
+  "recommend": {
+    "get_guess_recommend": {
+      "remoteModule": "music.radioProxy.MbTrackRadioSvr",
+      "remoteMethod": "get_radio_track"
+    },
+    "get_home_feed": {
+      "remoteModule": "music.recommend.RecommendFeed",
+      "remoteMethod": "get_recommend_feed"
+    },
+    "get_radar_recommend": {
+      "remoteModule": "music.recommend.TrackRelationServer",
+      "remoteMethod": "GetRadarSong"
+    },
+    "get_recommend_newsong": {
+      "remoteModule": "newsong.NewSongServer",
+      "remoteMethod": "get_new_song_info"
+    },
+    "get_recommend_songlist": {
+      "remoteModule": "music.playlist.PlaylistSquare",
+      "remoteMethod": "GetRecommendFeed"
+    }
+  },
+  "search": {
+    "complete": {
+      "remoteModule": "music.smartboxCgi.SmartBoxCgi",
+      "remoteMethod": "GetSmartBoxResult"
+    },
+    "general_search": {
+      "remoteModule": "music.adaptor.SearchAdaptor",
+      "remoteMethod": "do_search_v2"
+    },
+    "hotkey": {
+      "remoteModule": "music.musicsearch.HotkeyService",
+      "remoteMethod": "GetHotkeyForQQMusicMobile"
+    },
+    "quick_search": {
+      "localHandler": "search_quick_search"
+    },
+    "search_by_type": {
+      "remoteModule": "music.search.SearchCgiService",
+      "remoteMethod": "DoSearchForQQMusicMobile"
+    }
+  },
+  "singer": {
+    "get_album_list": {
+      "remoteModule": "music.musichallAlbum.AlbumListServer",
+      "remoteMethod": "GetAlbumList"
+    },
+    "get_album_list_all": {
+      "localHandler": "singer_album_list_all"
+    },
+    "get_desc": {
+      "remoteModule": "music.musichallSinger.SingerInfoInter",
+      "remoteMethod": "GetSingerDetail"
+    },
+    "get_info": {
+      "remoteModule": "music.UnifiedHomepage.UnifiedHomepageSrv",
+      "remoteMethod": "GetHomepageHeader"
+    },
+    "get_mv_list": {
+      "remoteModule": "MvService.MvInfoProServer",
+      "remoteMethod": "GetSingerMvList"
+    },
+    "get_mv_list_all": {
+      "localHandler": "singer_mv_list_all"
+    },
+    "get_similar": {
+      "remoteModule": "music.SimilarSingerSvr",
+      "remoteMethod": "GetSimilarSingerList"
+    },
+    "get_singer_list": {
+      "remoteModule": "music.musichallSinger.SingerList",
+      "remoteMethod": "GetSingerList"
+    },
+    "get_singer_list_index": {
+      "remoteModule": "music.musichallSinger.SingerList",
+      "remoteMethod": "GetSingerListIndex",
+      "catchErrorCode": [
+        104500
+      ]
+    },
+    "get_singer_list_index_all": {
+      "localHandler": "singer_list_index_all"
+    },
+    "get_songs_list": {
+      "remoteModule": "musichall.song_list_server",
+      "remoteMethod": "GetSingerSongList"
+    },
+    "get_songs_list_all": {
+      "localHandler": "singer_songs_list_all"
+    },
+    "get_tab_detail": {
+      "remoteModule": "music.UnifiedHomepage.UnifiedHomepageSrv",
+      "remoteMethod": "GetHomepageTabDetail"
+    }
+  },
+  "song": {
+    "get_detail": {
+      "remoteModule": "music.pf_song_detail_svr",
+      "remoteMethod": "get_song_detail_yqq"
+    },
+    "get_fav_num": {
+      "remoteModule": "music.musicasset.SongFavRead",
+      "remoteMethod": "GetSongFansNumberById"
+    },
+    "get_lables": {
+      "remoteModule": "music.recommend.TrackRelationServer",
+      "remoteMethod": "GetSongLabels"
+    },
+    "get_other_version": {
+      "remoteModule": "music.musichallSong.OtherVersionServer",
+      "remoteMethod": "GetOtherVersionSongs"
+    },
+    "get_producer": {
+      "remoteModule": "music.sociality.KolWorksTag",
+      "remoteMethod": "SongProducer"
+    },
+    "get_related_mv": {
+      "remoteModule": "MvService.MvInfoProServer",
+      "remoteMethod": "GetSongRelatedMv"
+    },
+    "get_related_songlist": {
+      "remoteModule": "music.recommend.TrackRelationServer",
+      "remoteMethod": "GetRelatedPlaylist"
+    },
+    "get_sheet": {
+      "remoteModule": "music.mir.SheetMusicSvr",
+      "remoteMethod": "GetMoreSheetMusic"
+    },
+    "get_similar_song": {
+      "remoteModule": "music.recommend.TrackRelationServer",
+      "remoteMethod": "GetSimilarSongs"
+    },
+    "get_try_url": {
+      "remoteModule": "music.vkey.GetVkey",
+      "remoteMethod": "UrlGetVkey"
+    },
+    "query_song": {
+      "remoteModule": "music.trackInfo.UniformRuleCtrl",
+      "remoteMethod": "CgiGetTrackInfo"
+    }
+  },
+  "songlist": {
+    "add_songs": {
+      "remoteModule": "music.musicasset.PlaylistDetailWrite",
+      "remoteMethod": "AddSonglist",
+      "verify": true
+    },
+    "create": {
+      "remoteModule": "music.musicasset.PlaylistBaseWrite",
+      "remoteMethod": "AddPlaylist",
+      "verify": true
+    },
+    "del_songs": {
+      "remoteModule": "music.musicasset.PlaylistDetailWrite",
+      "remoteMethod": "DelSonglist",
+      "verify": true
+    },
+    "delete": {
+      "remoteModule": "music.musicasset.PlaylistBaseWrite",
+      "remoteMethod": "DelPlaylist",
+      "verify": true
+    },
+    "get_detail": {
+      "remoteModule": "music.srfDissInfo.DissInfo",
+      "remoteMethod": "CgiGetDiss"
+    },
+    "get_songlist": {
+      "localHandler": "songlist_songlist_all"
+    }
+  },
+  "top": {
+    "get_detail": {
+      "remoteModule": "music.musicToplist.Toplist",
+      "remoteMethod": "GetDetail",
+      "processBool": false
+    },
+    "get_top_category": {
+      "remoteModule": "music.musicToplist.Toplist",
+      "remoteMethod": "GetAll"
+    }
+  },
+  "user": {
+    "get_created_songlist": {
+      "remoteModule": "music.musicasset.PlaylistBaseRead",
+      "remoteMethod": "GetPlaylistByUin"
+    },
+    "get_euin": {
+      "localHandler": "user_get_euin"
+    },
+    "get_fans": {
+      "remoteModule": "music.concern.RelationList",
+      "remoteMethod": "GetFansList",
+      "verify": true
+    },
+    "get_fav_album": {
+      "remoteModule": "music.musicasset.AlbumFavRead",
+      "remoteMethod": "CgiGetAlbumFavInfo"
+    },
+    "get_fav_mv": {
+      "remoteModule": "music.musicasset.MVFavRead",
+      "remoteMethod": "getMyFavMV_v2",
+      "verify": true
+    },
+    "get_fav_song": {
+      "remoteModule": "music.srfDissInfo.DissInfo",
+      "remoteMethod": "CgiGetDiss"
+    },
+    "get_fav_songlist": {
+      "remoteModule": "music.musicasset.PlaylistFavRead",
+      "remoteMethod": "CgiGetPlaylistFavInfo"
+    },
+    "get_follow_singers": {
+      "remoteModule": "music.concern.RelationList",
+      "remoteMethod": "GetFollowSingerList",
+      "verify": true
+    },
+    "get_follow_user": {
+      "remoteModule": "music.concern.RelationList",
+      "remoteMethod": "GetFollowUserList",
+      "verify": true
+    },
+    "get_friend": {
+      "remoteModule": "music.homepage.Friendship",
+      "remoteMethod": "GetFriendList",
+      "verify": true
+    },
+    "get_homepage": {
+      "remoteModule": "music.UnifiedHomepage.UnifiedHomepageSrv",
+      "remoteMethod": "GetHomepageHeader"
+    },
+    "get_music_gene": {
+      "remoteModule": "music.recommend.UserProfileSettingSvr",
+      "remoteMethod": "GetProfileReport"
+    },
+    "get_musicid": {
+      "remoteModule": "music.srfDissInfo.DissInfo",
+      "remoteMethod": "CgiGetDiss"
+    },
+    "get_vip_info": {
+      "remoteModule": "VipLogin.VipLoginInter",
+      "remoteMethod": "vip_login_base",
+      "verify": true
+    }
+  }
+}

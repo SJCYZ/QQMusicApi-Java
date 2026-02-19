@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_base :: layout(~{::content})}">
+<div th:fragment="content">
+  <h3 class="mb-3">Cookie 管理</h3>
+  <p class="text-muted">部分接口需要登录 Cookie（从 y.qq.com 复制）。Cookie 仅保存在服务内存中，重启后失效。</p>
+
+  <div class="mb-2">
+    <label class="form-label">Cookie</label>
+    <textarea id="cookie" class="form-control mono" rows="6" placeholder="uin=...; p_skey=...; ..."></textarea>
+  </div>
+  <button class="btn btn-primary" onclick="save()">保存</button>
+  <button class="btn btn-outline-danger" onclick="clearC()">清空</button>
+  <span id="status" class="ms-2 text-muted"></span>
+
+  <script>
+    async function save(){
+      const c = document.getElementById('cookie').value;
+      const res = await fetch('/api/credential', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({cookie:c})
+      });
+      document.getElementById('status').textContent = res.ok ? '已保存' : '保存失败';
+    }
+    async function clearC(){
+      const res = await fetch('/api/credential', { method: 'DELETE' });
+      document.getElementById('cookie').value = '';
+      document.getElementById('status').textContent = res.ok ? '已清空' : '清空失败';
+    }
+  </script>
+</div>
+</html>

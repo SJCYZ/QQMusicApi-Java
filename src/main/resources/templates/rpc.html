@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_base :: layout(~{::content})}">
+<div th:fragment="content">
+  <h3 class="mb-3">通用 RPC 调用器</h3>
+  <p class="text-muted">复杂参数建议使用该入口（JSON）。</p>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="mb-2">
+        <label class="form-label">module</label>
+        <input id="module" class="form-control mono" value="music.musichallSong.PlayLyricInfo" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">method</label>
+        <input id="method" class="form-control mono" value="GetPlayLyricInfo" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">params (JSON)</label>
+        <textarea id="params" class="form-control mono" rows="10">{"songMid":"0039MnYb0qxYhV","qrc":false,"trans":false,"roma":false}</textarea>
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="enableSign" />
+        <label class="form-check-label" for="enableSign">启用 sign</label>
+      </div>
+      <button class="btn btn-primary" onclick="doRpc()">发送</button>
+    </div>
+
+    <div class="col-md-6">
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="mb-2">响应</h6>
+        <button class="btn btn-outline-secondary btn-sm" onclick="copyOut()">复制</button>
+      </div>
+      <pre id="out" class="mono bg-light p-2 border rounded" style="min-height: 420px;"></pre>
+    </div>
+  </div>
+
+  <script>
+    async function doRpc(){
+      let params;
+      try { params = JSON.parse(document.getElementById('params').value); }
+      catch(e){ alert('params 不是合法 JSON'); return; }
+      const payload = {
+        module: document.getElementById('module').value,
+        method: document.getElementById('method').value,
+        params: params,
+        enableSign: document.getElementById('enableSign').checked
+      };
+      const res = await fetch('/api/rpc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('out').textContent = await res.text();
+    }
+    function copyOut(){
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+  </script>
+</div>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_base :: layout(~{::content})}">
+<div th:fragment="content">
+  <h3 class="mb-2">Web Port</h3>
+  <p class="text-muted">路径：<span class="mono">GET /{module}/{func}</span></p>
+
+  <div class="card">
+    <div class="card-header">模块列表</div>
+    <div class="card-body">
+      <div th:each="m : ${registry.keySet()}">
+        <h6 class="mt-2" th:text="${m}"></h6>
+        <div class="text-muted" th:text="${#lists.size(registry.get(m).keySet()) + ' 个函数'}"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-secondary mt-3">
+    示例：<span class="mono">/lyric/get_lyric?value=0039MnYb0qxYhV</span>
+  </div>
+</div>
+</html>
